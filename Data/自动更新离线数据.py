@@ -379,14 +379,14 @@ while True:
                 cdragon_folders = list(set(cdragon_folders))
                 cdragon_folders.sort()
         else:
-            text_folders_exported_latest: list[str] = []
-            text_folders_exported_pbe: list[str] = []
+            text_folders_all_latest: list[str] = []
+            text_folders_all_pbe: list[str] = []
             if option == "1" or option == "2":
                 logPrint("正在读取正式服在线索引……\nReading the online index file of live data resources...", print_time = True)
-                source, status, session = requestUrl("GET", "https://raw.communitydragon.org/latest/cdragon/files.exported.txt", session)
+                source, status, session = requestUrl("GET", "https://raw.communitydragon.org/latest/cdragon/files.all.txt", session)
                 if status != 200:
                     if status == 404:
-                        logPrint("获取索引失败！请检查以下链接的可用性。程序即将退出。\nIndex capture failure! Please check the system network condition and agent configuration. The program will exit now.\nhttps://raw.communitydragon.org/latest/cdragon/files.exported.txt", write_time = False)
+                        logPrint("获取索引失败！请检查以下链接的可用性。程序即将退出。\nIndex capture failure! Please check the system network condition and agent configuration. The program will exit now.\nhttps://raw.communitydragon.org/latest/cdragon/files.all.txt", write_time = False)
                     elif status >= 500 and status < 600:
                         logPrint("获取索引失败！请联系工作人员检查服务器情况。程序即将退出。\nIndex capture failure! Please contact the staff to check the server status. The program will exit now.", write_time = False)
                     elif status == -1:
@@ -394,17 +394,17 @@ while True:
                     log.close()
                     time.sleep(3)
                     exit()
-                files_exported_latest: list[str] = source.text.strip("\n").split("\n")
-                #files_exported_latest: list[str] = requests.get("https://raw.communitydragon.org/latest/cdragon/files.exported.txt").text.strip("\n").split("\n")
-                text_files_exported_latest: list[str] = [file for file in files_exported_latest if file.endswith(TEXT_EXTENSIONS)]
-                text_folders_exported_latest = list(set(list(map(lambda x: os.path.dirname(x) + "/" if "/" in x else "", text_files_exported_latest))))
-                text_folders_exported_latest.sort()
+                files_all_latest: list[str] = source.text.strip("\n").split("\n")
+                #files_all_latest: list[str] = requests.get("https://raw.communitydragon.org/latest/cdragon/files.all.txt").text.strip("\n").split("\n")
+                text_files_all_latest: list[str] = [file for file in files_all_latest if file.endswith(TEXT_EXTENSIONS)]
+                text_folders_all_latest = list(set(list(map(lambda x: os.path.dirname(x) + "/" if "/" in x else "", text_files_all_latest))))
+                text_folders_all_latest.sort()
             if option == "1" or option == "3":
                 logPrint("正在读取测试服在线索引……\nReading the online index file of pbe data resources...", print_time = True)
-                source, status, session = requestUrl("GET", "https://raw.communitydragon.org/pbe/cdragon/files.exported.txt", session)
+                source, status, session = requestUrl("GET", "https://raw.communitydragon.org/pbe/cdragon/files.all.txt", session)
                 if status != 200:
                     if status == 404:
-                        logPrint("获取索引失败！请检查以下链接的可用性。程序即将退出。\nIndex capture failure! Please check the system network condition and agent configuration. The program will exit now.\nhttps://raw.communitydragon.org/pbe/cdragon/files.exported.txt", write_time = False)
+                        logPrint("获取索引失败！请检查以下链接的可用性。程序即将退出。\nIndex capture failure! Please check the system network condition and agent configuration. The program will exit now.\nhttps://raw.communitydragon.org/pbe/cdragon/files.all.txt", write_time = False)
                     elif status >= 500 and status < 600:
                         logPrint("获取索引失败！请联系工作人员检查服务器情况。程序即将退出。\nIndex capture failure! Please contact the staff to check the server status. The program will exit now.", write_time = False)
                     elif status == -1:
@@ -412,17 +412,17 @@ while True:
                     log.close()
                     time.sleep(3)
                     exit()
-                files_exported_pbe: list[str] = source.text.strip("\n").split("\n")
-                text_files_exported_pbe: list[str] = [file for file in files_exported_pbe if file.endswith(TEXT_EXTENSIONS)]
-                text_folders_exported_pbe = list(set(list(map(lambda x: os.path.dirname(x) + "/" if "/" in x else "", text_files_exported_pbe))))
-                text_folders_exported_pbe.sort()
+                files_all_pbe: list[str] = source.text.strip("\n").split("\n")
+                text_files_all_pbe: list[str] = [file for file in files_all_pbe if file.endswith(TEXT_EXTENSIONS)]
+                text_folders_all_pbe = list(set(list(map(lambda x: os.path.dirname(x) + "/" if "/" in x else "", text_files_all_pbe))))
+                text_folders_all_pbe.sort()
             if option in {"1", "2", "3"}:
                 if option == "2":
-                    cdragon_folders = ["latest/cdragon/", "latest/cdragon/arena/", "latest/cdragon/tft/"] + list(map(lambda x: "latest/" + x, text_folders_exported_latest))
+                    cdragon_folders = list(map(lambda x: "latest/" + x, text_folders_all_latest))
                 elif option == "3":
-                    cdragon_folders = ["pbe/cdragon/", "pbe/cdragon/arena/", "pbe/cdragon/tft/"] + list(map(lambda x: "pbe/" + x, text_folders_exported_pbe))
+                    cdragon_folders = list(map(lambda x: "pbe/" + x, text_folders_all_pbe))
                 else:
-                    cdragon_folders =  ["latest/cdragon/", "latest/cdragon/arena/", "latest/cdragon/tft/"] + list(map(lambda x: "latest/" + x, text_folders_exported_latest)) + ["pbe/cdragon/", "pbe/cdragon/arena/", "pbe/cdragon/tft/"] + list(map(lambda x: "pbe/" + x, text_folders_exported_pbe)) #索引文件中不包含“cdragon”文件夹内的文件，因此这里需要单独添加到文件夹列表中（The index file doesn't contain files in "cdragon" folder, so they should be added to the folder list specially）
+                    cdragon_folders =  list(map(lambda x: "latest/" + x, text_folders_all_latest)) + list(map(lambda x: "pbe/" + x, text_folders_all_pbe))
                 complete_scan = True
                 if task_continue_hint:
                     logPrint("如果您之前有文件夹未检查，那么请在这里输入本次检查的文件夹的索引下界和上界。输入空字符串以检查所有文件夹。\nIf there're some folders unchecked before, please enter the lower and upper limit of the index of the folders to be checked this time. Submit an empty string to check all folders.\n提示：如果想要包含最后一个文件夹，请将上界指定为大于当前文件夹列表长度的任意一个正整数。\nHint: If you expect the program not to neglect the last folder, please specify the upper limit as any integer greater than the length of the current folder list.\n文件夹总个数（Total number of folders）：%d" %len(cdragon_folders), print_time = True)
